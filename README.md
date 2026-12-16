@@ -52,3 +52,7 @@ Then access http://localhost:5010
 
 Note: There are hidden difficulties in this one, that's why this is optional
 
+
+## Solutions
+
+The `solutions/` folder contains the completed code for the three projects (notebooks that export the models, and both webapps). See `solutions/README.md`.
