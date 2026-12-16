@@ -1,7 +1,6 @@
-Flask
-joblib
-numpy
-pillow
-opencv-python
-scikit-learn
-
+Flask==3.0.3
+joblib==1.3.2
+numpy==1.24.4
+pillow==10.4.0
+# Misma version que la imagen de Jupyter donde se entrena el modelo
+scikit-learn==1.3.1

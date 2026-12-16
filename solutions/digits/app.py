@@ -50,11 +50,11 @@ def predict_digit(image_path):
     img = img.resize((8, 8))  # Resize to 8x8 pixels
     img_data = np.array(img)  # Convert to array
     img_data = 16 - (img_data / 16)  # Inverse the color scale
-    # MEJORA (demo): las imagenes con fondo negro y trazo blanco (cero.png, seis.png)
-    # quedan al reves tras invertir. Si la imagen es mayoritariamente "tinta",
-    # deshacemos la inversion para que se parezca a los datos de entrenamiento.
-    # if img_data.mean() > 8:
-    #     img_data = 16 - img_data
+    # Las imagenes en blanco sobre negro (cero.png, seis.png) quedan al reves tras
+    # invertir. Si la imagen es mayoritariamente trazo, deshacemos la inversion
+    # para que se parezca a los datos de entrenamiento.
+    if img_data.mean() > 8:
+        img_data = 16 - img_data
     img_data = img_data.reshape(1, -1)  # Reshape for model input
     prediction = model.predict(img_data)  # Make prediction
     return prediction[0]

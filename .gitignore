@@ -1,2 +1,7 @@
 .DS_Store
 .idea
+__pycache__/
+.ipynb_checkpoints/
+# Los modelos se generan en la demo y no se suben: Extra trees ocupa ~99 MB
+*.pkl
+static/uploads/

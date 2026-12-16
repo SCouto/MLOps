@@ -9,11 +9,6 @@ import joblib
 app = Flask(__name__)
 
 # Load the models
-#model_names = ['Extra_trees_model', 'K-nn_model', 'Linear_regression_model', 'Ridge_model']
-#for name in model_names:
-#    with open(f'models/{name}.pkl', 'rb') as f:
-#        models[name] = pickle.load(f)
-
 models = {}
 model_names = ['Extra_trees_model', 'K-nn_model', 'Linear_regression_model', 'Ridge_model']
 for name in model_names:
@@ -67,16 +62,11 @@ def upload_file():
             # Make predictions and generate output images
             output_images = {}
             for name, model in models.items():
-                prediction = model.predict([upper_half])[0]
+                # Olivetti viene escalado en [0, 1] y la imagen subida llega en [0, 255].
+                # Aplicamos en serving el mismo preprocesado que en entrenamiento
+                # y devolvemos la salida a la escala de la imagen.
+                prediction = model.predict([upper_half / 255.0])[0] * 255
                 print(f"{name} prediction: {prediction}", flush=True)  # Debugging line
-
-                if name in ['Extra_trees_model', 'K-nn_model']:
-                    prediction = prediction * 255  # Scale to [0, 255]
-
-                # MEJORA (demo): el dataset Olivetti viene escalado en [0, 1] y la imagen
-                # subida llega en [0, 255]. Lo correcto es aplicar en serving el mismo
-                # preprocesado que en entrenamiento para TODOS los modelos:
-                # prediction = model.predict([upper_half / 255.0])[0] * 255
 
                 output_images[name] = create_image_from_prediction(upper_half, prediction)
 
